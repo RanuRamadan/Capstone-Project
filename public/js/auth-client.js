@@ -1,7 +1,7 @@
 ﻿(function () {
   "use strict";
 
-  const API_BASE = "http://localhost:3000";
+  const API_BASE = window.location.origin;
   const TOKEN_KEY = "sigap-auth-token";
   const USER_KEY = "sigap-auth-user";
 
