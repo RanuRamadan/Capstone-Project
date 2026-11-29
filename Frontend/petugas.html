@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGAP Kota — Petugas Lapangan</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="admin-page">
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <span class="material-symbols-outlined">engineering</span>
+        </div>
+        <span>SIGAP</span>
+      </div>
+
+      <nav class="side-nav" id="petugasNav">
+        <a href="#tugas" data-nav="tugas" class="active">
+          <span class="nav-label-wrap">
+            <span class="material-symbols-outlined">assignment</span> Tugas Saya
+          </span>
+          <span id="navTugasBadge" class="nav-pill hidden">0</span>
+        </a>
+        <a href="#riwayat" data-nav="riwayat">
+          <span class="nav-label-wrap">
+            <span class="material-symbols-outlined">task_alt</span> Riwayat Selesai
+          </span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="logout-card">
+          <div class="rocket-icon">
+            <span class="material-symbols-outlined">badge</span>
+          </div>
+          <p id="petugasIdentity">Memuat sesi petugas...</p>
+          <button id="logoutBtn" type="button" class="btn-logout">Logout Sistem</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section id="petugasView" class="dashboard-layout hidden">
+        <div class="center-content">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button id="sidebarToggleBtn" type="button" class="nav-toggle-btn" title="Tutup / buka menu navigasi" aria-label="Toggle navigasi">
+                <span id="sidebarToggleIcon" class="material-symbols-outlined">menu_open</span>
+              </button>
+              <h1 id="pageTitle">Tugas Lapangan</h1>
+            </div>
+            <div class="topbar-right">
+              <span class="plan-badge"><span class="material-symbols-outlined">construction</span> Petugas Lapangan</span>
+            </div>
+          </header>
+
+          <!-- ==================== RINGKASAN STATISTIK ==================== -->
+          <div class="summary-grid">
+            <div class="stat-card primary-card">
+              <div class="card-content">
+                <span class="material-symbols-outlined">assignment</span>
+                <div class="text">
+                  <div class="num" id="pStatTotal">0</div>
+                  <div class="lbl">Total Tugas Diterima</div>
+                </div>
+              </div>
+              <div class="circle-deco"></div>
+              <div class="circle-deco small"></div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap warning"><span class="material-symbols-outlined">pending_actions</span></div>
+              <div>
+                <div class="num" id="pStatBaru">0</div>
+                <div class="lbl">Menunggu Mulai</div>
+              </div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap info"><span class="material-symbols-outlined">engineering</span></div>
+              <div>
+                <div class="num" id="pStatProses">0</div>
+                <div class="lbl">Sedang Dikerjakan</div>
+              </div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap success"><span class="material-symbols-outlined">verified</span></div>
+              <div>
+                <div class="num" id="pStatSelesai">0</div>
+                <div class="lbl">Selesai / Verifikasi</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== DAFTAR TUGAS ==================== -->
+          <div class="table-section">
+            <div class="section-header">
+              <div>
+                <h3 id="tugasSectionTitle">Daftar Tugas Penanganan</h3>
+                <small id="tugasSectionSub" class="section-sub">Klik tugas untuk melihat lokasi peta, mulai penanganan, atau unggah foto bukti.</small>
+              </div>
+              <div class="filter-group">
+                <input id="searchTugasInput" class="search-input" type="search" placeholder="Cari kategori, lokasi, #ID..." />
+                <select id="filterTugasStatus" aria-label="Filter status tugas">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Ditugaskan">Ditugaskan</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tiket &amp; Waktu</th>
+                    <th>Kategori &amp; Ringkasan</th>
+                    <th>Lokasi &amp; Koordinat</th>
+                    <th>Status</th>
+                    <th>Prioritas</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tugasBody"></tbody>
+              </table>
+              <div id="tugasEmpty" class="empty-state">
+                <span class="material-symbols-outlined">task_alt</span>
+                <p>Belum ada tugas yang cocok dengan filter ini.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="petugasToast" class="toast-status info hidden" role="status"></div>
+
+  <!-- Popup Modal Detail Tugas, Peta & Unggah Bukti -->
+  <div id="tugasModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h2 id="tModalTitle">Detail Tugas</h2>
+          <div id="tModalBadges"></div>
+        </div>
+        <button id="tModalClose" type="button" class="modal-close" aria-label="Tutup popup">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="tModalMsg" class="modal-alert hidden" role="status"></div>
+
+        <div class="modal-grid">
+          <div>
+            <div class="modal-box">
+              <h4>Detail Aduan &amp; Instruksi Admin</h4>
+              <div id="tModalInfo"></div>
+            </div>
+
+            <div class="modal-box">
+              <h4>Lokasi Lapangan</h4>
+              <div id="tModalMap"></div>
+              <div id="tModalGeoInfo"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="modal-box">
+              <h4>Eksekusi &amp; Unggah Bukti Penanganan</h4>
+              <div id="tModalActionPanel"></div>
+            </div>
+
+            <div class="modal-box">
+              <h4>Riwayat Aktivitas</h4>
+              <ul id="tModalLogs" class="log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/auth-client.js"></script>
+  <script src="js/petugas.js"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIGAP AI</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/attachment.css?v=1">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <section class="view active chat-view is-welcome"
+                 id="chatView">
+
+            <!-- ======================================
+                 HEADER
+            ======================================= -->
+
+            <header class="sigap-header">
+
+                <a class="sigap-brand" href="index.html">
+
+                    <img
+                        src="assets/logo-sigap.png"
+                        alt="SIGAP AI"
+                        class="brand-logo"
+                    >
+
+                </a>
+
+                <div class="header-actions">
+
+                    <button
+                        type="button"
+                        class="header-new-chat"
+                        id="newChatBtn"
+                        aria-label="Mulai chat baru"
+                        title="Chat baru"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            add_comment
+                        </span>
+
+                        <span class="header-label">
+                            Chat baru
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="header-history"
+                        data-action="history"
+                        aria-label="Buka riwayat laporan"
+                        title="Riwayat laporan"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            history
+                        </span>
+
+                        <span class="history-label">
+                            Riwayat laporan
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ======================================
+                 CHAT STAGE
+            ======================================= -->
+
+            <div class="chat-stage" id="chatStage">
+
+                <div class="stage-spacer"
+                     aria-hidden="true"></div>
+
+
+                <!-- ======================================
+                     UNIFIED SCROLLABLE CHAT BODY
+                ======================================= -->
+
+                <main
+                    class="chat-body"
+                    id="chatBody"
+                    role="log"
+                    aria-label="Percakapan SIGAP AI"
+                    aria-live="polite"
+                >
+
+
+                    <!-- WELCOME SECTION -->
+
+                    <section class="chat-welcome">
+
+                        <div class="welcome-avatar">
+
+                            <img
+                                src="assets/logo-sigap.png"
+                                alt="Asisten SIGAP AI"
+                                class="welcome-logo"
+                            >
+
+                        </div>
+
+                        <h1>
+                            Apa yang terjadi di sekitar Anda?
+                        </h1>
+
+                        <div class="welcome-description">
+
+                            <p>
+                                Ceritakan permasalahan infrastruktur
+                                di sekitar Anda. SIGAP AI akan
+                                membantu menyusun laporan.
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUICK ACTIONS -->
+
+                        <div class="composer-shortcuts">
+
+                            <button
+                                type="button"
+                                data-prompt="Saya ingin melaporkan jalan rusak"
+                            >
+
+                                <span class="material-symbols-outlined">
+                                    construction
+                                </span>
+
+                                <span>Jalan rusak</span>
+
+                            </button>
+
+                            <button
+                                type="button"
+                                data-prompt="Saya ingin melaporkan masalah sampah"
+                            >
+
+                                <span class="material-symbols-outlined">
+                                    delete_outline
+                                </span>
+
+                                <span>Sampah</span>
+
+                            </button>
+
+                            <button
+                                type="button"
+                                data-prompt="Saya ingin melaporkan banjir"
+                            >
+
+                                <span class="material-symbols-outlined">
+                                    water
+                                </span>
+
+                                <span>Banjir</span>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- TYPING INDICATOR -->
+
+                    <div
+                        class="message ai typing hidden"
+                        id="typing"
+                        role="status"
+                        aria-label="SIGAP AI sedang memproses pesan"
+                    >
+
+                        <div class="bubble typing-bubble">
+
+                            <span class="typing-label">
+                                SIGAP AI sedang berpikir
+                            </span>
+
+                            <div
+                                class="typing-dots"
+                                aria-hidden="true"
+                            >
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!--
+                        Chat bubble, analysis card,
+                        dan riwayat laporan akan
+                        ditambahkan melalui app.js.
+                    -->
+
+                </main>
+
+
+                <!-- ======================================
+                     CHAT FOOTER
+                ======================================= -->
+
+                <footer class="chat-footer">
+
+
+                    <!-- IMAGE PREVIEW -->
+
+                    <div
+                        class="preview hidden"
+                        id="previewContainer"
+                    >
+
+                        <img
+                            id="previewImage"
+                            alt="Pratinjau foto laporan"
+                        >
+
+                        <button
+                            id="removeImage"
+                            type="button"
+                            aria-label="Hapus foto"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                close
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- COMPOSER -->
+
+                    <div class="composer-input">
+
+                        <textarea
+                            id="messageInput"
+                            aria-label="Tulis laporan Anda"
+                            placeholder="Ceritakan laporan Anda..."
+                            rows="2"
+                        ></textarea>
+
+
+                        
+
+<div class="attachment-wrapper">
+
+    <button
+        type="button"
+        id="attachmentBtn"
+        class="upload-btn"
+        aria-label="Tambahkan foto"
+        aria-expanded="false"
+        aria-controls="attachmentMenu"
+    >
+        <span class="material-symbols-outlined">
+            add
+        </span>
+    </button>
+
+    <div
+        class="attachment-menu"
+        id="attachmentMenu"
+        hidden
+    >
+
+        <button type="button" id="cameraBtn">
+            <span class="material-symbols-outlined">
+                photo_camera
+            </span>
+            <span>Ambil foto</span>
+        </button>
+
+        <button type="button" id="galleryBtn">
+            <span class="material-symbols-outlined">
+                image
+            </span>
+            <span>Pilih dari galeri</span>
+        </button>
+
+    </div>
+
+    <input
+        type="file"
+        id="imageInput"
+        accept="image/*"
+        hidden
+    >
+
+    <input
+        type="file"
+        id="cameraInput"
+        accept="image/*"
+        capture="environment"
+        hidden
+    >
+
+</div>
+
+
+
+
+                        <button
+                            id="sendBtn"
+                            type="button"
+                            aria-label="Kirim pesan"
+                            title="Kirim pesan"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                arrow_upward
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </footer>
+
+                <div class="stage-spacer"
+                     aria-hidden="true"></div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+<dialog class="camera-dialog" id="cameraDialog">
+
+    <div class="camera-header">
+
+        <h3>Ambil foto</h3>
+
+        <button
+            type="button"
+            id="closeCameraBtn"
+            aria-label="Tutup kamera"
+        >
+            <span class="material-symbols-outlined">
+                close
+            </span>
+        </button>
+
+    </div>
+
+    <video
+        id="cameraVideo"
+        autoplay
+        playsinline
+        muted
+    ></video>
+
+    <p id="cameraStatus" role="status">
+        Membuka kamera...
+    </p>
+
+    <div class="camera-footer">
+
+        <button
+            type="button"
+            id="captureBtn"
+            disabled
+        >
+            <span class="material-symbols-outlined">
+                photo_camera
+            </span>
+
+            Ambil foto
+        </button>
+
+    </div>
+
+</dialog>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+
+/* ==========================================
+   SIGAP AI - ATTACHMENT MENU
+========================================== */
+
+.attachment-wrapper {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+}
+
+
+/* PLUS BUTTON */
+
+#attachmentBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid #DCE4EC;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #64748B;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease,
+        transform 200ms ease;
+}
+
+#attachmentBtn:hover,
+#attachmentBtn.is-open {
+    background: #E6F4F7;
+    color: #007D9C;
+    border-color: #B3D7E0;
+}
+
+#attachmentBtn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+#attachmentBtn .material-symbols-outlined {
+    font-size: 26px;
+    transition: transform 250ms ease;
+}
+
+#attachmentBtn.is-open .material-symbols-outlined {
+    transform: rotate(45deg);
+}
+
+
+/* FLOATING POPUP */
+
+#attachmentMenu {
+    position: absolute;
+
+    bottom: calc(100% + 12px);
+    left: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 220px;
+    padding: 6px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #DCE4EC;
+    border-radius: 14px;
+
+    box-shadow:
+        0 4px 8px rgba(8, 38, 48, 0.04),
+        0 12px 30px rgba(8, 38, 48, 0.10);
+
+    transform-origin: bottom left;
+
+    animation: attachmentEnter 200ms ease both;
+}
+
+#attachmentMenu[hidden] {
+    display: none !important;
+}
+
+
+/* MENU BUTTONS */
+
+#attachmentMenu button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    background: transparent;
+    color: #082630;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 160ms ease;
+}
+
+#attachmentMenu button:hover {
+    background: #F0F6F8;
+}
+
+#attachmentMenu button .material-symbols-outlined {
+    color: #007D9C;
+    font-size: 21px;
+}
+
+
+/* POPUP ANIMATION */
+
+@keyframes attachmentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* PREVENT CLIPPING */
+
+.chat-footer {
+    position: relative;
+    overflow: visible;
+    z-index: 20;
+}
+
+.composer-input {
+    overflow: visible;
+}
+
+
+/* CAMERA DIALOG */
+
+#cameraDialog {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+    padding: 20px;
+
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    overflow-y: auto;
+
+    background: #FFFFFF;
+    color: #082630;
+
+    border: 1px solid #DCE4EC;
+    border-radius: 20px;
+
+    box-shadow: 0 16px 60px #00000025;
+}
+
+#cameraDialog[open] {
+    animation: attachmentEnter 250ms ease both;
+}
+
+#cameraDialog::backdrop {
+    background: #08263070;
+    backdrop-filter: blur(4px);
+}
+
+.camera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 16px;
+}
+
+.camera-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#closeCameraBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: #F1F5F9;
+    color: #64748B;
+
+    border: none;
+    border-radius: 10px;
+}
+
+#cameraVideo {
+    display: block;
+
+    width: 100%;
+    max-height: 55dvh;
+
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+
+    background: #101820;
+    border-radius: 14px;
+}
+
+#cameraStatus {
+    margin-top: 12px;
+
+    color: #64748B;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.camera-footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 20px;
+}
+
+#captureBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px 24px;
+
+    background: #007D9C;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#captureBtn:disabled {
+    opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+    #attachmentMenu {
+        width: 200px;
+    }
+
+    #cameraDialog {
+        padding: 16px;
+    }
+
+    #captureBtn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #attachmentMenu,
+    #cameraDialog {
+        animation: none !important;
+    }
+
+    #attachmentBtn,
+    #attachmentBtn .material-symbols-outlined {
+        transition: none !important;
+    }
+}

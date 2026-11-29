@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGAP Kota — Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="admin-page">
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <span class="material-symbols-outlined">shield_person</span>
+        </div>
+        <span>SIGAP</span>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <a href="#dashboard" data-nav="dashboard" class="active">
+          <span class="nav-label-wrap">
+            <span class="material-symbols-outlined">dashboard</span> Dashboard
+          </span>
+        </a>
+        <a href="#laporan" data-nav="laporan">
+          <span class="nav-label-wrap">
+            <span class="material-symbols-outlined">receipt_long</span> Laporan
+          </span>
+          <span id="navPendingBadge" class="nav-pill hidden">0</span>
+        </a>
+        <a href="#petugas" data-nav="petugas">
+          <span class="nav-label-wrap">
+            <span class="material-symbols-outlined">group</span> Team &amp; Petugas
+          </span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="logout-card">
+          <div class="rocket-icon">
+            <span class="material-symbols-outlined">admin_panel_settings</span>
+          </div>
+          <p id="activeUserLabel">Memuat sesi admin...</p>
+          <button id="logoutBtn" type="button" class="btn-logout">Logout Sistem</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section id="dashboardView" class="dashboard-layout hidden">
+        <div class="center-content">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button id="sidebarToggleBtn" type="button" class="nav-toggle-btn" title="Tutup / buka menu navigasi" aria-label="Toggle navigasi">
+                <span id="sidebarToggleIcon" class="material-symbols-outlined">menu_open</span>
+              </button>
+              <h1 id="pageTitle">Dashboard Admin</h1>
+            </div>
+            <div class="topbar-right">
+              <span class="plan-badge"><span class="material-symbols-outlined">verified</span> Admin Panel</span>
+            </div>
+          </header>
+
+          <!-- ==================== TAB: DASHBOARD ==================== -->
+          <div id="summaryBlock" class="summary-grid">
+            <div class="stat-card primary-card">
+              <div class="card-content">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <div class="text">
+                  <div class="num" id="statTotal">0</div>
+                  <div class="lbl">Total Aduan Masuk</div>
+                </div>
+              </div>
+              <div class="circle-deco"></div>
+              <div class="circle-deco small"></div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap warning"><span class="material-symbols-outlined">hourglass_empty</span></div>
+              <div>
+                <div class="num" id="statMenunggu">0</div>
+                <div class="lbl">Perlu Validasi</div>
+              </div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap info"><span class="material-symbols-outlined">engineering</span></div>
+              <div>
+                <div class="num" id="statDiproses">0</div>
+                <div class="lbl">Dalam Penanganan</div>
+              </div>
+            </div>
+
+            <div class="stat-card small-card">
+              <div class="icon-wrap success"><span class="material-symbols-outlined">check_circle</span></div>
+              <div>
+                <div class="num" id="statSelesai">0</div>
+                <div class="lbl">Selesai</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="chartsSection" class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h3>Diagram Status Laporan</h3>
+                <small>Distribusi progres terkini</small>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="statusChartCanvas"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h3>Diagram Kategori Aduan</h3>
+                <small>Top kategori terbanyak</small>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="categoryChartCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-section gm-section" id="gmSection">
+            <div class="section-header">
+              <div>
+                <h3>Peta Sebaran Laporan</h3>
+                <small class="section-sub">Klik penanda di peta untuk melihat ringkasan dan membuka popup proses.</small>
+              </div>
+              <div class="filter-group gm-filters">
+                <select id="gmFilterStatus" aria-label="Filter status lokasi">
+                  <option value="semua">Semua titik di peta</option>
+                  <option value="verified">Terverifikasi saja</option>
+                  <option value="pending_validation">Menunggu validasi titik</option>
+                </select>
+                <button id="gmJumpGeoBtn" type="button" class="btn-sm">
+                  <span class="material-symbols-outlined" style="font-size:16px;">edit_location_alt</span>
+                  Kelola Titik Bermasalah
+                </button>
+              </div>
+            </div>
+
+            <div id="gmCounts" class="gm-counts"></div>
+            <div id="gmMap"></div>
+            <p class="gm-legend">
+              <span><i style="background:#16A34A"></i> Terverifikasi (tampil di peta publik)</span>
+              <span><i style="background:#F59E0B"></i> Menunggu validasi titik</span>
+              <span><i style="background:#DC2626"></i> Gagal / belum bertitik (kelola di tab Laporan)</span>
+            </p>
+          </div>
+
+          <!-- ==================== TAB: LAPORAN (Workspace Admin) ==================== -->
+          <div id="reportsSection" class="table-section hidden">
+            <div class="section-header">
+              <div>
+                <h3>Kelola &amp; Validasi Laporan</h3>
+                <small class="section-sub">Pilih tab antrean di bawah lalu klik laporan untuk validasi, koreksi titik peta, atau penugasan petugas.</small>
+              </div>
+              <span id="reportsCountInfo" class="count-pill">0 laporan</span>
+            </div>
+
+            <!-- Quick Filter Tabs -->
+            <div id="reportQuickTabs" class="quick-tabs">
+              <button type="button" class="qtab active" data-qtab="semua">
+                Semua <span class="qtab-count" data-qcount="semua">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="perlu_validasi">
+                Perlu Validasi <span class="qtab-count warn" data-qcount="perlu_validasi">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="cek_titik">
+                Perlu Cek Titik <span class="qtab-count danger" data-qcount="cek_titik">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="cek_bukti">
+                Cek Bukti Lapangan <span class="qtab-count warn" data-qcount="cek_bukti">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="penanganan">
+                Dalam Penanganan <span class="qtab-count" data-qcount="penanganan">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="selesai">
+                Selesai <span class="qtab-count ok" data-qcount="selesai">0</span>
+              </button>
+              <button type="button" class="qtab" data-qtab="ditolak">
+                Ditolak <span class="qtab-count" data-qcount="ditolak">0</span>
+              </button>
+            </div>
+
+            <!-- Toolbar Pencarian & Filter Lanjutan -->
+            <div class="reports-toolbar">
+              <input id="searchReportInput" class="search-input" type="search" placeholder="Cari #ID, kategori, lokasi, nomor HP, atau nama petugas..." />
+              <div class="filter-group">
+                <select id="filterStatus" aria-label="Filter status laporan">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Menunggu">Menunggu Validasi</option>
+                  <option value="Tervalidasi">Tervalidasi</option>
+                  <option value="Ditugaskan">Ditugaskan</option>
+                  <option value="Diproses">Diproses Lapangan</option>
+                  <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Ditolak">Ditolak</option>
+                </select>
+                <select id="filterGeo" aria-label="Filter status titik lokasi">
+                  <option value="Semua">Semua Status Titik</option>
+                  <option value="needs_action">Belum Terverifikasi</option>
+                  <option value="failed">Gagal / Tanpa Titik</option>
+                  <option value="pending_validation">Menunggu Cek Titik</option>
+                  <option value="verified">Titik Terverifikasi</option>
+                </select>
+                <select id="filterPrioritas" aria-label="Filter prioritas">
+                  <option value="Semua">Semua Prioritas</option>
+                  <option value="Tinggi">Prioritas Tinggi</option>
+                  <option value="Sedang">Prioritas Sedang</option>
+                  <option value="Rendah">Prioritas Rendah</option>
+                </select>
+                <select id="sortReports" aria-label="Urutkan laporan">
+                  <option value="newest">Terbaru</option>
+                  <option value="priority">Prioritas Tertinggi</option>
+                  <option value="oldest">Terlama</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="reports-table">
+                <thead>
+                  <tr>
+                    <th>Tiket &amp; Waktu</th>
+                    <th>Pelapor &amp; Lokasi</th>
+                    <th>Kategori &amp; Ringkasan</th>
+                    <th>Titik Peta</th>
+                    <th>Petugas</th>
+                    <th>Status &amp; Prioritas</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsBody"></tbody>
+              </table>
+              <div id="reportsEmpty" class="empty-state">
+                <span class="material-symbols-outlined">inbox</span>
+                <p>Tidak ada laporan yang cocok dengan filter saat ini.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: TEAM & PETUGAS ==================== -->
+          <div id="petugasSection" class="table-section hidden">
+            <div class="section-header">
+              <h3>Manajemen Petugas Lapangan</h3>
+            </div>
+
+            <div class="petugas-grid">
+              <div class="petugas-form-card">
+                <h4>Tambah Petugas Lapangan</h4>
+                <form id="addPetugasForm">
+                  <div class="form-row">
+                    <label for="pNama">Nama Lengkap</label>
+                    <input id="pNama" type="text" placeholder="Contoh: Raka Wijaya" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="pUsername">Username Login</label>
+                    <input id="pUsername" type="text" placeholder="Contoh: petugas3" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="pPassword">Password (min. 6 karakter)</label>
+                    <input id="pPassword" type="password" placeholder="123456" minlength="6" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="pWilayah">Wilayah Tugas</label>
+                    <input id="pWilayah" type="text" placeholder="Contoh: Palmerah & Tambora" />
+                  </div>
+                  <div class="form-row">
+                    <label for="pHp">No. HP</label>
+                    <input id="pHp" type="tel" placeholder="0812xxxxxxxx" />
+                  </div>
+                  <button type="submit" class="btn-primary">Simpan Akun Petugas</button>
+                  <div id="petugasFormMsg" class="form-message info" style="margin-top:8px;">Akun baru langsung bisa login lewat login.html.</div>
+                </form>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nama &amp; Username</th>
+                      <th>Wilayah</th>
+                      <th>Tugas Aktif</th>
+                      <th>Selesai</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="petugasBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="statusMessage" class="toast-status info hidden" role="status"></div>
+
+  <!-- Popup Modal Detail Laporan, Validasi Titik & Penugasan -->
+  <div id="reportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h2 id="modalTitle">Detail Laporan</h2>
+          <div id="modalBadges"></div>
+        </div>
+        <button id="modalCloseBtn" type="button" class="modal-close" aria-label="Tutup popup">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalMsg" class="modal-alert hidden" role="status"></div>
+
+        <div class="modal-grid">
+          <div>
+            <div class="modal-box">
+              <h4>Informasi Aduan</h4>
+              <div id="modalInfo"></div>
+            </div>
+
+            <div class="modal-box">
+              <h4>
+                <span>Validasi Titik Lokasi</span>
+                <span id="modalGeoBadge"></span>
+              </h4>
+              <div id="modalMap"></div>
+              <div id="modalGeoMeta"></div>
+              <div id="modalGeoActions" class="modal-geo-actions"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="modal-box">
+              <h4>Validasi &amp; Penugasan Petugas</h4>
+              <div id="modalActionPanel"></div>
+            </div>
+
+            <div id="modalVerifyBox" class="modal-box hidden">
+              <h4>Bukti Penanganan Petugas Lapangan</h4>
+              <div id="modalVerifyPanel"></div>
+            </div>
+
+            <div class="modal-box">
+              <h4>Riwayat Aktivitas</h4>
+              <ul id="modalLogs" class="log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/auth-client.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/admin-map.js"></script>
+</body>
+</html>

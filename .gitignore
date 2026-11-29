@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# SQLite & backups
+*.db
+*.db-*
+*.bak
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Local uploads
+Backend/uploads/
+
+# Project archives
+*.zip
+sigap-source.txt
+
+# Logs
+*.log
+
+# Editor & system
+.vscode/
+.DS_Store
+Thumbs.db
+# Unused backend files
+Backend/Progressroutes
+Backend/auth-client.js
