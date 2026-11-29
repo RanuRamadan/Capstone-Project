@@ -1,154 +1,530 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGAP Kota — Login Sistem</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/png" href="assets/logo-sigap.png">
-  <style>
-    .single-login-shell {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .demo-accounts {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.6;
-    }
-    .demo-accounts strong {
-      color: #0f172a;
-    }
-    .demo-quick {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .demo-quick button {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .demo-quick button:hover {
-      background: #f1f5f9;
-    }
-  </style>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Masuk | SIGAP AI</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/logo-sigap.png"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css?v=1"
+    >
+
 </head>
-<body class="admin-page">
-  <main class="single-login-shell">
-    <div class="login-box">
-      <div class="logo-icon large">
-        <span class="material-symbols-outlined">shield_person</span>
-      </div>
-      <h2>Login SIGAP Kota</h2>
-      <p>Masuk sebagai <strong>Admin</strong> atau <strong>Petugas Lapangan</strong>.</p>
 
-      <form id="loginForm">
-        <div class="form-row">
-          <label for="usernameInput">Username</label>
-          <input id="usernameInput" type="text" placeholder="admin / petugas1" autocomplete="username" required />
+<body class="admin-page login-page">
+
+    <main class="single-login-shell">
+
+        <div class="login-box">
+
+            <!-- BRAND -->
+
+            <img
+                class="login-logo"
+                src="assets/logo-sigap.png"
+                alt="SIGAP AI"
+            >
+
+            <div class="login-eyebrow">
+                Portal Operasional
+            </div>
+
+            <h2>
+                Masuk ke akun Anda
+            </h2>
+
+            <p>
+                Kelola dan tindak lanjuti laporan
+                masyarakat melalui SIGAP AI.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <div class="form-row">
+
+                    <label for="usernameInput">
+                        Username
+                    </label>
+
+                    <input
+                        id="usernameInput"
+                        name="username"
+                        type="text"
+                        placeholder="Masukkan username"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <label for="passwordInput">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            id="passwordInput"
+                            name="password"
+                            type="password"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Tampilkan password"
+                            aria-pressed="false"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                                id="passwordIcon"
+                                aria-hidden="true"
+                            >
+                                visibility
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="loginSubmitBtn"
+                    class="btn-primary"
+                    type="submit"
+                >
+                    Masuk
+                </button>
+
+
+                <div
+                    id="loginMessage"
+                    class="form-message info"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Gunakan akun Admin atau
+                    Petugas Lapangan Anda.
+                </div>
+
+            </form>
+
+
+            <!-- BACK TO CHATBOT -->
+
+            <a
+                class="login-back"
+                href="index.html"
+            >
+
+                <span class="material-symbols-outlined">
+                    arrow_back
+                </span>
+
+                Kembali ke halaman utama
+
+            </a>
+
+
+            <!-- FOOTER -->
+
+            <div class="login-footer-note">
+
+                SIGAP AI
+
+                <br>
+
+                Layanan Pengaduan Jakarta Barat
+
+            </div>
+
         </div>
-        <div class="form-row">
-          <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" placeholder="Masukkan password" autocomplete="current-password" required />
-        </div>
-        <button id="loginSubmitBtn" type="submit" class="btn-primary">Masuk</button>
-        <div id="loginMessage" class="form-message info">Gunakan akun Admin atau Petugas Lapangan Anda.</div>
-      </form>
 
-      <div class="demo-accounts">
-        <div><strong>Akun Demo:</strong></div>
-        <div>Admin: <code>admin</code> / <code>admin123</code></div>
-        <div>Petugas Lapangan: <code>petugas1</code> / <code>123456</code></div>
-        <div class="demo-quick">
-          <button type="button" data-fill-user="admin" data-fill-pass="admin123">Isi Admin</button>
-          <button type="button" data-fill-user="petugas1" data-fill-pass="123456">Isi Petugas 1</button>
-          <button type="button" data-fill-user="petugas2" data-fill-pass="123456">Isi Petugas 2</button>
-        </div>
-      </div>
-    </div>
-  </main>
+    </main>
 
-  <script src="js/auth-client.js"></script>
-  <script>
-    const loginForm = document.getElementById("loginForm");
-    const usernameInput = document.getElementById("usernameInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
-    const loginMessage = document.getElementById("loginMessage");
 
-    function setMessage(text, type = "info") {
-      loginMessage.textContent = text;
-      loginMessage.className = `form-message ${type}`;
-    }
+    <!-- AUTHENTICATION CLIENT -->
 
-    // Jika sesi masih aktif, langsung arahkan sesuai role
-    (async function checkExistingSession() {
-      const token = SigapAuth.getToken();
-      if (!token) return;
-      try {
-        const res = await SigapAuth.authFetch("/api/auth/me");
-        const json = await res.json();
-        if (res.ok && json.user) {
-          SigapAuth.setSession(token, json.user);
-          window.location.href = SigapAuth.homeByRole(json.user.role);
+    <script src="js/auth-client.js"></script>
+
+
+    <!-- LOGIN LOGIC -->
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const usernameInput =
+            document.getElementById("usernameInput");
+
+        const passwordInput =
+            document.getElementById("passwordInput");
+
+        const loginSubmitBtn =
+            document.getElementById("loginSubmitBtn");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const passwordIcon =
+            document.getElementById("passwordIcon");
+
+
+        /* ============================
+           MESSAGE
+        ============================ */
+
+        function setMessage(
+            message,
+            type = "info"
+        ) {
+
+            loginMessage.textContent =
+                message;
+
+            loginMessage.className =
+                `form-message ${type}`;
+
         }
-      } catch (_) {}
-    })();
 
-    document.querySelectorAll("[data-fill-user]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        usernameInput.value = btn.dataset.fillUser;
-        passwordInput.value = btn.dataset.fillPass;
-        usernameInput.focus();
-      });
-    });
 
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const username = usernameInput.value.trim();
-      const password = passwordInput.value;
+        /* ============================
+           LOADING STATE
+        ============================ */
 
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = "Memverifikasi...";
-      setMessage("Memeriksa akun...", "info");
+        function setLoading(loading) {
 
-      try {
-        const res = await fetch(`${SigapAuth.API_BASE}/api/auth/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, password }),
-        });
-        const json = await res.json();
+            loginSubmitBtn.disabled =
+                loading;
 
-        if (!res.ok) {
-          throw new Error(json.error || "Login gagal.");
+            loginForm.setAttribute(
+                "aria-busy",
+                String(loading)
+            );
+
+            if (loading) {
+
+                loginSubmitBtn.innerHTML = `
+                    <span
+                        class="login-spinner"
+                        aria-hidden="true"
+                    ></span>
+                    Memverifikasi...
+                `;
+
+            } else {
+
+                loginSubmitBtn.textContent =
+                    "Masuk";
+
+            }
+
         }
 
-        SigapAuth.setSession(json.token, json.user);
-        setMessage(`Selamat datang, ${json.user.nama_lengkap}. Mengalihkan...`, "success");
-        window.location.href = SigapAuth.homeByRole(json.user.role);
-      } catch (err) {
-        setMessage(err.message || "Tidak bisa terhubung ke server.", "error");
-        loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = "Masuk";
-      }
-    });
-  </script>
+
+        /* ============================
+           SHOW / HIDE PASSWORD
+        ============================ */
+
+        togglePassword.addEventListener(
+            "click",
+            () => {
+
+                const show =
+                    passwordInput.type === "password";
+
+                passwordInput.type =
+                    show ? "text" : "password";
+
+                passwordIcon.textContent =
+                    show
+                        ? "visibility_off"
+                        : "visibility";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    show
+                        ? "Sembunyikan password"
+                        : "Tampilkan password"
+                );
+
+                togglePassword.setAttribute(
+                    "aria-pressed",
+                    String(show)
+                );
+
+            }
+        );
+
+
+        /* ============================
+           CHECK EXISTING SESSION
+        ============================ */
+
+        (async function checkExistingSession() {
+
+            const token =
+                SigapAuth.getToken();
+
+            if (!token) return;
+
+            try {
+
+                const res =
+                    await SigapAuth.authFetch(
+                        "/api/auth/me"
+                    );
+
+                const json =
+                    await res.json();
+
+                if (
+                    res.ok &&
+                    json.user
+                ) {
+
+                    SigapAuth.setSession(
+                        token,
+                        json.user
+                    );
+
+                    window.location.href =
+                        SigapAuth.homeByRole(
+                            json.user.role
+                        );
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Session verification failed:",
+                    error.message
+                );
+
+            }
+
+        })();
+
+
+        /* ============================
+           LOGIN REQUEST
+        ============================ */
+
+        loginForm.addEventListener(
+            "submit",
+            async (event) => {
+
+                event.preventDefault();
+
+                if (
+                    loginSubmitBtn.disabled
+                ) return;
+
+                const username =
+                    usernameInput.value.trim();
+
+                const password =
+                    passwordInput.value;
+
+
+                if (!username || !password) {
+
+                    setMessage(
+                        "Username dan password wajib diisi.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                setLoading(true);
+
+                setMessage(
+                    "Memeriksa akun Anda...",
+                    "info"
+                );
+
+
+                try {
+
+                    const res = await fetch(
+
+                        `${SigapAuth.API_BASE}/api/auth/login`,
+
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                username,
+                                password
+                            })
+
+                        }
+
+                    );
+
+
+                    let json;
+
+                    try {
+
+                        json = await res.json();
+
+                    } catch (_) {
+
+                        throw new Error(
+                            "Server tidak memberikan respons yang valid."
+                        );
+
+                    }
+
+
+                    if (!res.ok) {
+
+                        if (
+                            res.status === 401 ||
+                            res.status === 403
+                        ) {
+
+                            throw new Error(
+                                "Username atau password tidak sesuai."
+                            );
+
+                        }
+
+                        throw new Error(
+                            json.error ||
+                            "Login gagal. Silakan coba kembali."
+                        );
+
+                    }
+
+
+                    if (!json.token || !json.user) {
+
+                        throw new Error(
+                            "Respons autentikasi tidak lengkap."
+                        );
+
+                    }
+
+
+                    SigapAuth.setSession(
+                        json.token,
+                        json.user
+                    );
+
+
+                    setMessage(
+                        "Login berhasil. Mengalihkan...",
+                        "success"
+                    );
+
+
+                    window.location.href =
+                        SigapAuth.homeByRole(
+                            json.user.role
+                        );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login failed:",
+                        error.message
+                    );
+
+                    const message =
+                        error instanceof TypeError
+
+                            ? "Tidak dapat terhubung ke server. Periksa koneksi Anda."
+
+                            : error.message;
+
+
+                    setMessage(
+                        message,
+                        "error"
+                    );
+
+                    setLoading(false);
+
+                }
+
+            }
+        );
+
+    </script>
+
 </body>
+
 </html>
